@@ -1,97 +1,262 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# Pokédex
 
-# Getting Started
+Aplicación móvil desarrollada con React Native y TypeScript que consume la
+[PokéAPI](https://pokeapi.co/) para mostrar un listado paginado de Pokémon y el
+detalle de cada uno. La aplicación utiliza una estrategia offline-first: los
+datos obtenidos de la API se almacenan localmente en SQLite y pueden consultarse
+cuando el dispositivo no tiene conexión.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+## Funcionalidades
 
-## Step 1: Start Metro
+- Listado de Pokémon con carga incremental.
+- Imágenes oficiales, nombre y número de cada Pokémon.
+- Pantalla de detalle con tipos, habilidades, medidas y estadísticas.
+- Persistencia local del listado, metadatos de paginación y detalles visitados.
+- Recuperación automática de información local cuando no hay conexión.
+- Notificación global del estado de conectividad.
+- Manejo de estados de carga, error, lista vacía y reintento.
+- Interfaz adaptable mediante `viewPort` y áreas seguras del dispositivo.
+- Cadenas de texto centralizadas con i18next.
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+## Requisitos
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+- Node.js 22.11 o superior.
+- npm.
+- JDK y Android Studio con el SDK de Android configurado.
+- Para iOS: macOS, Xcode y CocoaPods.
+- Un emulador activo o un dispositivo físico con depuración habilitada.
 
-```sh
-# Using npm
-npm start
+Antes de continuar, se recomienda completar la guía oficial de
+[configuración del entorno de React Native](https://reactnative.dev/docs/set-up-your-environment).
 
-# OR using Yarn
-yarn start
+## Instalación
+
+Clonar el repositorio, acceder a la carpeta del proyecto e instalar las
+dependencias:
+
+```bash
+git clone <URL_DEL_REPOSITORIO>
+cd pokedex
+npm install
 ```
 
-## Step 2: Build and run your app
+En iOS también es necesario instalar las dependencias nativas:
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+```bash
+cd ios
+bundle install
+bundle exec pod install
+cd ..
+```
 
-### Android
+Este paso debe repetirse cuando cambien dependencias con código nativo, como
+Nitro SQLite.
 
-```sh
-# Using npm
+## Ejecución
+
+Iniciar Metro desde la raíz del proyecto:
+
+```bash
+npm start
+```
+
+En otra terminal, ejecutar la plataforma requerida:
+
+```bash
+# Android
 npm run android
 
-# OR using Yarn
-yarn android
-```
-
-### iOS
-
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
-
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
-
-```sh
-bundle install
-```
-
-Then, and every time you update your native dependencies, run:
-
-```sh
-bundle exec pod install
-```
-
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
-
-```sh
-# Using npm
+# iOS, únicamente desde macOS
 npm run ios
-
-# OR using Yarn
-yarn ios
 ```
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+La primera compilación puede tardar más porque Nitro Modules y Nitro SQLite
+compilan código nativo para las arquitecturas del dispositivo.
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+### Compilación Android sin instalar la aplicación
 
-## Step 3: Modify your app
+En Windows:
 
-Now that you have successfully run the app, let's make changes!
+```powershell
+cd android
+.\gradlew.bat app:assembleDebug
+```
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+En macOS o Linux:
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+```bash
+cd android
+./gradlew app:assembleDebug
+```
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
+El APK de depuración se genera en
+`android/app/build/outputs/apk/debug/app-debug.apk`.
 
-## Congratulations! :tada:
+## Calidad y pruebas
 
-You've successfully run and modified your React Native App. :partying_face:
+Ejecutar el análisis estático:
 
-### Now what?
+```bash
+npm run lint
+```
 
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
+Ejecutar las pruebas con Jest:
 
-# Troubleshooting
+```bash
+npm test
+```
 
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
+La suite incluye una prueba de humo del componente principal, pruebas de las
+utilidades responsivas y de extracción de IDs, y pruebas del repositorio de
+Pokémon. Estas últimas validan lecturas, escrituras transaccionales, consultas
+por id o nombre y manejo de registros inexistentes o corruptos. La cobertura
+automatizada aún puede ampliarse con pruebas de hooks, paginación, migraciones y
+escenarios de integración sin conexión.
 
-# Learn More
+## Arquitectura
 
-To learn more about React Native, take a look at the following resources:
+La solución separa presentación, estado remoto, lógica de negocio y
+persistencia local:
 
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+```text
+src/
+├── components/      Componentes visuales por funcionalidad y compartidos
+├── database/        Conexión Nitro SQLite, esquema y migraciones
+├── hooks/           Lógica reutilizable, paginación y resolución offline
+├── lib/             Configuración base de red y URLs compartidas
+├── models/          Modelos de dominio y tema visual
+├── navigation/      Navegación principal
+├── repositories/    Acceso unificado a la información persistida
+├── screens/         Composición de pantallas
+├── services/        Endpoints de PokéAPI con RTK Query
+├── store/           Redux Store y slices
+├── translations/    Configuración y recursos de i18next
+└── utils/           Tipos, constantes y utilidades generales
+```
+
+### Flujo de datos
+
+1. La pantalla utiliza `usePokemonState`, que concentra el acceso a los
+   servicios de Pokémon.
+2. RTK Query consulta PokéAPI cuando existe conexión y administra caché,
+   deduplicación, estados de carga y paginación.
+3. `useOfflineQuery` entrega primero la mejor información disponible y persiste
+   una respuesta remota válida.
+4. `pokemonRepository` abstrae las consultas y escrituras locales.
+5. Nitro SQLite almacena el listado, sus metadatos de paginación y los detalles
+   consultados.
+6. Sin conexión, las consultas remotas se omiten y la interfaz utiliza el último
+   snapshot local disponible.
+
+### Decisiones técnicas
+
+- **RTK Query para datos remotos:** evita mantener manualmente estados de carga,
+  error y caché. El endpoint del listado combina páginas sin duplicar Pokémon.
+- **Repositorio local:** desacopla la UI y los hooks del motor de persistencia.
+  Esto facilita cambiar el esquema o probar la lógica sin modificar pantallas.
+- **Nitro SQLite:** se eligió sobre un almacenamiento simple de clave-valor para
+  demostrar persistencia estructurada, consultas por id o nombre, índices,
+  migraciones y consistencia transaccional.
+- **Escrituras transaccionales:** el listado y sus metadatos se reemplazan como
+  una sola operación para evitar snapshots incompletos.
+- **Componentes de pantalla pequeños:** `HomeScreen` y
+  `PokemonDetailsScreen` se limitan a componer componentes; la lista utiliza el
+  componente genérico `AppList`.
+- **Lista optimizada:** `AppList` soporta carga incremental, encabezado, pie,
+  refresh, estados vacíos y `getItemLayout` cuando los elementos tienen altura
+  fija.
+- **Tipos centralizados:** los tipos compartidos se encuentran en
+  `src/utils/types.ts`.
+- **Diseño adaptable:** tamaños, espacios y tipografías se calculan mediante
+  `viewPort`; los colores se centralizan en `models/Theme.ts`.
+
+## Servicios utilizados
+
+La aplicación consume los siguientes recursos públicos:
+
+- `GET https://pokeapi.co/api/v2/pokemon?limit={limit}&offset={offset}`:
+  listado paginado.
+- `GET https://pokeapi.co/api/v2/pokemon/{id|name}`: detalle por id o nombre.
+- `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/{id}.png`:
+  ilustraciones oficiales utilizadas en las tarjetas.
+
+## Librerías principales
+
+| Librería | Uso y justificación |
+| --- | --- |
+| React Native | Desarrollo móvil nativo multiplataforma. |
+| TypeScript | Tipado estático y contratos explícitos entre capas. |
+| Redux Toolkit | Configuración predecible del estado global. |
+| RTK Query | Consumo de PokéAPI, caché remota, deduplicación y paginación. |
+| React Redux | Integración del store con React. |
+| React Navigation | Navegación tipada entre listado y detalle. |
+| Nitro SQLite | Base de datos local rápida para la estrategia offline-first. |
+| Nitro Modules | Infraestructura nativa requerida por Nitro SQLite. |
+| NetInfo | Detección de conectividad y control de consultas remotas. |
+| react-native-safe-area-context | Respeto de status bar, notch y navegación del sistema. |
+| react-native-screens | Integración nativa y optimización de pantallas de navegación. |
+| i18next / react-i18next | Centralización y futura internacionalización de textos. |
+| Jest / React Native Testing Library | Pruebas unitarias y de comportamiento de componentes desde la perspectiva del usuario. |
+| ESLint / Prettier | Calidad y consistencia del código. |
+
+## Funcionamiento offline
+
+La base `pokedex.db` se inicializa antes de montar la navegación. Su esquema está
+versionado y contiene:
+
+- `pokemon_list`: Pokémon cargados y posición dentro del listado.
+- `pokemon_list_metadata`: total y enlaces de paginación del último snapshot.
+- `pokemon_details`: respuesta completa de cada detalle visitado.
+- `app_meta`: versión aplicada de la base de datos.
+
+Para verificar el comportamiento:
+
+1. Abrir la aplicación con conexión.
+2. Cargar varias páginas y visitar algunos detalles.
+3. Activar el modo avión.
+4. Reiniciar la aplicación.
+5. Confirmar que el listado y los detalles visitados continúan disponibles y
+   que se muestra la notificación de estado sin conexión.
+
+## Evidencia de funcionamiento
+
+Se recomienda almacenar la evidencia en `docs/evidence/` y agregarla aquí antes
+de entregar el assessment:
+
+- Captura del listado con varias páginas cargadas.
+- Captura de la pantalla de detalle.
+- Captura o video del reinicio de la aplicación en modo avión mostrando datos
+  persistidos.
+- Captura de la notificación de conexión restaurada.
+
+Ejemplo para incluir una captura cuando esté disponible:
+
+```markdown
+![Listado de Pokémon](docs/evidence/pokemon-list.png)
+```
+
+> Pendiente de entrega: adjuntar las capturas o el video ejecutados sobre un
+> dispositivo o emulador. No se incluyen evidencias generadas artificialmente.
+
+## Pendientes, trade-offs y mejoras futuras
+
+- Ampliar la cobertura de pruebas unitarias y agregar pruebas de integración y
+  end-to-end.
+- Implementar expiración o política de actualización de registros locales; por
+  ahora se conserva el último snapshot válido.
+- Agregar sincronización explícita y resolución de conflictos si en el futuro
+  existen operaciones de escritura remotas.
+- Incorporar búsqueda, filtros y favoritos persistidos.
+- Agregar accesibilidad avanzada y pruebas con lectores de pantalla.
+- Añadir traducción inglesa; la infraestructura ya está preparada con i18next.
+- Probar y automatizar la compilación iOS desde macOS.
+- Reducir el tamaño del APK mediante builds por ABI o Android App Bundle; Nitro
+  SQLite agrega código nativo a la aplicación.
+- La estrategia actual persiste detalles bajo demanda: un Pokémon nunca visitado
+  no estará disponible offline hasta haber sido consultado al menos una vez.
+
+## Recursos visuales
+
+El icono maestro de la aplicación está disponible en `assets/app-icon.png`. Los
+tamaños requeridos por Android e iOS se encuentran en sus respectivos catálogos
+de recursos nativos.

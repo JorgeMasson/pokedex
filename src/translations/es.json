@@ -1,0 +1,33 @@
+{
+  "home": {
+    "region": "REGIÓN KANTO",
+    "title": "Pokédex",
+    "subtitle": "Explora el mundo Pokémon y conoce sus habilidades."
+  },
+  "pokemon": {
+    "accessibility_label": "{{name}}, Pokémon número {{id}}",
+    "loading_title": "Buscando Pokémon...",
+    "loading_message": "Estamos preparando tu Pokédex.",
+    "error_title": "No pudimos cargar la Pokédex",
+    "error_message": "Revisa tu conexión e inténtalo nuevamente.",
+    "empty_title": "No hay Pokémon disponibles",
+    "empty_message": "Vuelve más tarde para consultar la Pokédex."
+  },
+  "pokemon_details": {
+    "height": "Altura",
+    "weight": "Peso",
+    "base_experience": "Experiencia",
+    "types": "Tipos",
+    "abilities": "Habilidades",
+    "hidden": "Oculta",
+    "stats": "Estadísticas",
+    "meters": "{{value}} m",
+    "kilograms": "{{value}} kg"
+  },
+  "general": {
+    "retry": "Reintentar",
+    "back": "Regresar",
+    "connection_restored": "¡Conexión restablecida!",
+    "connection_lost": "Sin conexión"
+  }
+}
