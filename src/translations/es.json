@@ -26,6 +26,8 @@
   },
   "general": {
     "retry": "Reintentar",
-    "back": "Regresar"
+    "back": "Regresar",
+    "connection_restored": "¡Conexión restablecida!",
+    "connection_lost": "Sin conexión"
   }
 }

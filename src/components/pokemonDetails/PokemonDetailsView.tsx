@@ -3,7 +3,7 @@ import { Image, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { MyTheme } from '../../models';
-import type { PokemonDetailsViewProps } from '../../utils';
+import { viewPort, type PokemonDetailsViewProps } from '../../utils';
 import { PokemonMetric } from './PokemonMetric';
 import { PokemonBackButton } from './PokemonBackButton';
 import { PokemonSection } from './PokemonSection';
@@ -26,8 +26,8 @@ export const PokemonDetailsView = memo<PokemonDetailsViewProps>(
         contentContainerStyle={styles.content}
         showsVerticalScrollIndicator={false}
       >
-        <View style={[styles.hero, { paddingTop: top + 14 }]}>
-          <PokemonBackButton onPress={onBack} top={top + 14} />
+        <View style={[styles.hero, { paddingTop: top + viewPort(14) }]}>
+          <PokemonBackButton onPress={onBack} top={top + viewPort(14)} />
           <Text style={styles.number}>{formatPokemonNumber(pokemon.id)}</Text>
           {image && (
             <Image
@@ -115,42 +115,42 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   content: {
-    paddingBottom: 24,
+    paddingBottom: viewPort(24),
     backgroundColor: MyTheme.colors.background,
   },
   hero: {
-    minHeight: 330,
-    paddingHorizontal: 20,
-    paddingTop: 14,
+    minHeight: viewPort(330),
+    paddingHorizontal: viewPort(20),
+    paddingTop: viewPort(14),
     alignItems: 'center',
     backgroundColor: MyTheme.colors.primary,
-    borderBottomLeftRadius: 34,
-    borderBottomRightRadius: 34,
+    borderBottomLeftRadius: viewPort(34),
+    borderBottomRightRadius: viewPort(34),
   },
   number: {
     alignSelf: 'flex-end',
     color: MyTheme.colors.white,
-    fontSize: 15,
+    fontSize: viewPort(15),
     fontWeight: '800',
     opacity: 0.85,
   },
   image: {
-    width: 220,
-    height: 220,
+    width: viewPort(220),
+    height: viewPort(220),
   },
   name: {
-    marginTop: -8,
+    marginTop: viewPort(-8),
     color: MyTheme.colors.white,
-    fontSize: 34,
+    fontSize: viewPort(34),
     fontWeight: '900',
     textTransform: 'capitalize',
   },
   detailsCard: {
-    gap: 28,
-    marginHorizontal: 16,
-    marginTop: 18,
-    padding: 20,
-    borderRadius: 24,
+    gap: viewPort(28),
+    marginHorizontal: viewPort(16),
+    marginTop: viewPort(18),
+    padding: viewPort(20),
+    borderRadius: viewPort(24),
     backgroundColor: MyTheme.colors.card,
   },
   metrics: {
@@ -158,48 +158,48 @@ const styles = StyleSheet.create({
     alignItems: 'stretch',
   },
   divider: {
-    width: 1,
+    width: viewPort(1),
     backgroundColor: MyTheme.colors.divider,
   },
   chipRow: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: 8,
+    gap: viewPort(8),
   },
   typeChip: {
-    paddingHorizontal: 16,
-    paddingVertical: 8,
-    borderRadius: 18,
+    paddingHorizontal: viewPort(16),
+    paddingVertical: viewPort(8),
+    borderRadius: viewPort(18),
     backgroundColor: MyTheme.colors.primary,
   },
   typeChipText: {
     color: MyTheme.colors.white,
-    fontSize: 13,
+    fontSize: viewPort(13),
     fontWeight: '800',
     textTransform: 'capitalize',
   },
   abilityChip: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 7,
-    paddingHorizontal: 14,
-    paddingVertical: 9,
-    borderRadius: 18,
+    gap: viewPort(7),
+    paddingHorizontal: viewPort(14),
+    paddingVertical: viewPort(9),
+    borderRadius: viewPort(18),
     backgroundColor: MyTheme.colors.primarySoft,
   },
   abilityChipText: {
     color: MyTheme.colors.text,
-    fontSize: 13,
+    fontSize: viewPort(13),
     fontWeight: '700',
     textTransform: 'capitalize',
   },
   hiddenLabel: {
     color: MyTheme.colors.primary,
-    fontSize: 10,
+    fontSize: viewPort(10),
     fontWeight: '900',
     textTransform: 'uppercase',
   },
   stats: {
-    gap: 12,
+    gap: viewPort(12),
   },
 });

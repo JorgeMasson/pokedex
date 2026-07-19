@@ -1,7 +1,7 @@
 import React, { memo } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { MyTheme } from '../../models';
-import type { PokemonStatRowProps } from '../../utils';
+import { viewPort, type PokemonStatRowProps } from '../../utils';
 
 const MAX_BASE_STAT = 255;
 
@@ -25,32 +25,32 @@ const styles = StyleSheet.create({
   container: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 10,
+    gap: viewPort(10),
   },
   label: {
-    width: 92,
+    width: viewPort(92),
     color: MyTheme.colors.mutedText,
-    fontSize: 13,
+    fontSize: viewPort(13),
     fontWeight: '700',
     textTransform: 'capitalize',
   },
   value: {
-    width: 30,
+    width: viewPort(30),
     color: MyTheme.colors.text,
-    fontSize: 13,
+    fontSize: viewPort(13),
     fontWeight: '800',
     textAlign: 'right',
   },
   track: {
     flex: 1,
-    height: 8,
+    height: viewPort(8),
     overflow: 'hidden',
-    borderRadius: 4,
+    borderRadius: viewPort(4),
     backgroundColor: MyTheme.colors.statTrack,
   },
   progress: {
     height: '100%',
-    borderRadius: 4,
+    borderRadius: viewPort(4),
     backgroundColor: MyTheme.colors.primary,
   },
 });

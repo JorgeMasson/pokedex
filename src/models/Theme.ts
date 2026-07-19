@@ -16,6 +16,8 @@ export const MyTheme = {
     primarySoft: '#FDE7E3',
     divider: '#E4E8EC',
     statTrack: '#E9EDF1',
+    success: '#739445',
+    danger: '#E44040',
   },
   ConsoleColors: {
     reset: '\x1b[0m',

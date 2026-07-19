@@ -1,7 +1,7 @@
 import React, { memo } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { MyTheme } from '../../models';
-import type { PokemonSectionProps } from '../../utils';
+import { viewPort, type PokemonSectionProps } from '../../utils';
 
 export const PokemonSection = memo<PokemonSectionProps>(
   ({ title, children }) => (
@@ -14,11 +14,11 @@ export const PokemonSection = memo<PokemonSectionProps>(
 
 const styles = StyleSheet.create({
   container: {
-    gap: 13,
+    gap: viewPort(13),
   },
   title: {
     color: MyTheme.colors.text,
-    fontSize: 20,
+    fontSize: viewPort(20),
     fontWeight: '900',
   },
 });

@@ -2,7 +2,7 @@ import React, { memo } from 'react';
 import { Pressable, StyleSheet, Text } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { MyTheme } from '../../models';
-import type { PokemonBackButtonProps } from '../../utils';
+import { viewPort, type PokemonBackButtonProps } from '../../utils';
 
 export const PokemonBackButton = memo<PokemonBackButtonProps>(
   ({ onPress, top }) => {
@@ -12,7 +12,7 @@ export const PokemonBackButton = memo<PokemonBackButtonProps>(
       <Pressable
         accessibilityLabel={t('general.back')}
         accessibilityRole="button"
-        hitSlop={12}
+        hitSlop={viewPort(12)}
         onPress={onPress}
         style={({ pressed }) => [
           styles.container,
@@ -29,23 +29,23 @@ export const PokemonBackButton = memo<PokemonBackButtonProps>(
 const styles = StyleSheet.create({
   container: {
     position: 'absolute',
-    left: 20,
-    width: 42,
-    height: 42,
+    left: viewPort(20),
+    width: viewPort(42),
+    height: viewPort(42),
     zIndex: 2,
     alignItems: 'center',
     justifyContent: 'center',
-    borderRadius: 21,
+    borderRadius: viewPort(21),
     backgroundColor: MyTheme.colors.card,
   },
   pressed: {
     opacity: 0.7,
   },
   icon: {
-    marginTop: -4,
+    marginTop: viewPort(-4),
     color: MyTheme.colors.text,
-    fontSize: 38,
-    lineHeight: 40,
+    fontSize: viewPort(38),
+    lineHeight: viewPort(40),
   },
 });
 

@@ -8,7 +8,7 @@ import {
 } from 'react-native';
 import { useListPagination } from '../../hooks';
 import { MyTheme } from '../../models';
-import type { AppListProps } from '../../utils';
+import { viewPort, type AppListProps } from '../../utils';
 
 const AppListComponent = <T,>({
   data,
@@ -113,7 +113,7 @@ export const AppList = memo(AppListComponent) as typeof AppListComponent;
 
 const styles = StyleSheet.create({
   footer: {
-    gap: 12,
-    paddingVertical: 16,
+    gap: viewPort(12),
+    paddingVertical: viewPort(16),
   },
 });
