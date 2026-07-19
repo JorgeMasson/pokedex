@@ -25,6 +25,7 @@ export const PokemonListState = memo<PokemonListStateProps>(
 
     return (
       <View
+        accessible={type === 'loading'}
         accessibilityRole={type === 'loading' ? 'progressbar' : undefined}
         style={styles.container}
       >
