@@ -2,7 +2,7 @@ import React, { memo } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { MyTheme } from '../../models';
-import type { PokemonListStateProps } from '../../utils';
+import { viewPort, type PokemonListStateProps } from '../../utils';
 
 const translationKeys = {
   loading: {
@@ -54,41 +54,41 @@ export const PokemonListState = memo<PokemonListStateProps>(
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    paddingHorizontal: 32,
+    paddingHorizontal: viewPort(32),
     alignItems: 'center',
     justifyContent: 'center',
   },
   icon: {
-    width: 58,
-    height: 58,
-    marginBottom: 16,
-    borderRadius: 29,
+    width: viewPort(58),
+    height: viewPort(58),
+    marginBottom: viewPort(16),
+    borderRadius: viewPort(29),
     backgroundColor: MyTheme.colors.errorSurface,
     color: MyTheme.colors.primary,
-    fontSize: 36,
+    fontSize: viewPort(36),
     fontWeight: '900',
-    lineHeight: 58,
+    lineHeight: viewPort(58),
     textAlign: 'center',
   },
   title: {
-    marginTop: 14,
+    marginTop: viewPort(14),
     color: MyTheme.colors.text,
-    fontSize: 19,
+    fontSize: viewPort(19),
     fontWeight: '800',
     textAlign: 'center',
   },
   message: {
-    marginTop: 7,
+    marginTop: viewPort(7),
     color: MyTheme.colors.mutedText,
-    fontSize: 14,
-    lineHeight: 20,
+    fontSize: viewPort(14),
+    lineHeight: viewPort(20),
     textAlign: 'center',
   },
   retryButton: {
-    marginTop: 22,
-    paddingHorizontal: 24,
-    paddingVertical: 12,
-    borderRadius: 24,
+    marginTop: viewPort(22),
+    paddingHorizontal: viewPort(24),
+    paddingVertical: viewPort(12),
+    borderRadius: viewPort(24),
     backgroundColor: MyTheme.colors.primary,
   },
   retryButtonPressed: {
@@ -96,7 +96,7 @@ const styles = StyleSheet.create({
   },
   retryButtonText: {
     color: MyTheme.colors.white,
-    fontSize: 15,
+    fontSize: viewPort(15),
     fontWeight: '800',
   },
 });

@@ -2,9 +2,16 @@ import React, { memo, useCallback, useMemo } from 'react';
 import { ListRenderItem, StyleSheet } from 'react-native';
 import { AppList } from '../shared';
 import { useCustomNavigation, usePokemonState } from '../../hooks';
-import { POKEMON_ITEM_LAYOUT, type PokemonListItem } from '../../utils';
+import { viewPort, type PokemonListItem } from '../../utils';
 import { PokemonCard } from './PokemonCard';
 import { PokemonListState } from './PokemonListState';
+
+const POKEMON_ITEM_LAYOUT = {
+  itemLength: viewPort(210),
+  separatorLength: viewPort(12),
+  listStartOffset: viewPort(20),
+  columns: 2,
+};
 
 export const PokemonList = memo(() => {
   const { navigateHandler } = useCustomNavigation();
@@ -82,12 +89,12 @@ export const PokemonList = memo(() => {
 
 const styles = StyleSheet.create({
   content: {
-    paddingHorizontal: 16,
-    paddingTop: 20,
-    paddingBottom: 28,
+    paddingHorizontal: viewPort(16),
+    paddingTop: viewPort(20),
+    paddingBottom: viewPort(28),
   },
   row: {
-    gap: 12,
-    marginBottom: 12,
+    gap: viewPort(12),
+    marginBottom: viewPort(12),
   },
 });

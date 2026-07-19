@@ -1,7 +1,7 @@
 import React, { memo } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { MyTheme } from '../../models';
-import type { PokemonMetricProps } from '../../utils';
+import { viewPort, type PokemonMetricProps } from '../../utils';
 
 export const PokemonMetric = memo<PokemonMetricProps>(({ label, value }) => (
   <View style={styles.container}>
@@ -14,16 +14,16 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     alignItems: 'center',
-    gap: 4,
+    gap: viewPort(4),
   },
   value: {
     color: MyTheme.colors.text,
-    fontSize: 17,
+    fontSize: viewPort(17),
     fontWeight: '800',
   },
   label: {
     color: MyTheme.colors.mutedText,
-    fontSize: 12,
+    fontSize: viewPort(12),
     fontWeight: '600',
   },
 });

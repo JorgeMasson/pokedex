@@ -2,7 +2,7 @@ import React, { memo } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { usePokemonState } from '../../hooks';
-import type { PokemonDetailsContentProps } from '../../utils';
+import { viewPort, type PokemonDetailsContentProps } from '../../utils';
 import { PokemonListState } from '../home';
 import { PokemonDetailsView } from './PokemonDetailsView';
 import { PokemonBackButton } from './PokemonBackButton';
@@ -20,7 +20,7 @@ export const PokemonDetailsContent = memo<PokemonDetailsContentProps>(
     if (loadingGetPokemonByIdOrName) {
       return (
         <View style={styles.stateContainer}>
-          <PokemonBackButton onPress={onBack} top={top + 14} />
+          <PokemonBackButton onPress={onBack} top={top + viewPort(14)} />
           <PokemonListState type="loading" />
         </View>
       );
@@ -29,7 +29,7 @@ export const PokemonDetailsContent = memo<PokemonDetailsContentProps>(
     if (errorGetPokemonByIdOrName || !pokemon) {
       return (
         <View style={styles.stateContainer}>
-          <PokemonBackButton onPress={onBack} top={top + 14} />
+          <PokemonBackButton onPress={onBack} top={top + viewPort(14)} />
           <PokemonListState type="error" onRetry={loadPokemonByIdOrName} />
         </View>
       );
