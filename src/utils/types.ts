@@ -1,10 +1,24 @@
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import {
-  NamedApiResource,
-  PokemonListApiResponse,
-  StackParamList,
-} from '../models';
-import { StyleProp, ViewStyle } from 'react-native';
+import { GetPokemonListParams, PokemonListApiResponse } from '../models';
+import { ColorValue, StatusBarStyle, StyleProp, ViewStyle } from 'react-native';
+import type { FlatListProps, ListRenderItem } from 'react-native';
+import type { ReactNode } from 'react';
+import type { store as appStore } from '../store/app/store';
+import { MyTheme } from '../models/Theme';
+
+export type RootState = ReturnType<typeof appStore.getState>;
+
+export type AppDispatch = typeof appStore.dispatch;
+
+export type MyThemeType = typeof MyTheme;
+
+export type StackParamList = {
+  Main: undefined;
+  PokemonDetailsScreen: undefined;
+};
+
+export type MainStackNavigationProp<T extends keyof StackParamList> =
+  NativeStackNavigationProp<StackParamList, T>;
 
 export type NavigationProp = NativeStackNavigationProp<StackParamList>;
 
@@ -14,9 +28,16 @@ export type StyleProps = {
 
 export type BackgroundProps = StyleProps & {
   bottomInsets?: boolean;
+  statusBarColor?: ColorValue;
+  statusBarStyle?: StatusBarStyle;
 };
 
 export type PokemonIdentifier = number | string;
+
+export type NamedApiResource = {
+  name: string;
+  url: string;
+};
 
 export type PokemonType = {
   slot: number;
@@ -36,4 +57,70 @@ export type PokemonListItem = NamedApiResource & {
 
 export type PokemonList = Omit<PokemonListApiResponse, 'results'> & {
   results: PokemonListItem[];
+};
+
+export type UsePokemonStateParams = {
+  getPokemonListParams?: GetPokemonListParams;
+  pokemonIdentifier?: PokemonIdentifier;
+  skipPokemonList?: boolean;
+};
+
+export type PokemonCardProps = {
+  pokemon: PokemonListItem;
+};
+
+export type PokemonListStateProps = {
+  type: 'loading' | 'error' | 'empty';
+  onRetry?: () => void;
+};
+
+export type ListPaginationConfig = {
+  hasNextPage: boolean;
+  isFetchingNextPage?: boolean;
+  onLoadNextPage: () => Promise<unknown> | unknown;
+};
+
+export type UseListPaginationParams = {
+  pagination?: ListPaginationConfig;
+  refreshing?: boolean;
+  onRefresh?: () => Promise<unknown> | unknown;
+};
+
+export type FixedItemLayoutConfig = {
+  itemLength: number;
+  separatorLength?: number;
+  listStartOffset?: number;
+  columns?: number;
+};
+
+export type AppListProps<T> = Omit<
+  FlatListProps<T>,
+  | 'data'
+  | 'keyExtractor'
+  | 'ListEmptyComponent'
+  | 'ListFooterComponent'
+  | 'ListHeaderComponent'
+  | 'onEndReached'
+  | 'onMomentumScrollBegin'
+  | 'onRefresh'
+  | 'refreshing'
+  | 'renderItem'
+  | 'scrollEnabled'
+  | 'showsHorizontalScrollIndicator'
+  | 'showsVerticalScrollIndicator'
+> & {
+  data: ArrayLike<T> | null | undefined;
+  renderItem: ListRenderItem<T>;
+  keyExtractor: (item: T, index: number) => string;
+  listHeaderComponent?: ReactNode;
+  listFooterComponent?: ReactNode;
+  listEmptyComponent?: ReactNode;
+  pagination?: ListPaginationConfig;
+  fixedItemLayout?: FixedItemLayoutConfig;
+  refreshing?: boolean;
+  onRefresh?: () => Promise<unknown> | unknown;
+  loadingIndicatorColor?: ColorValue;
+  scrollEnabled?: boolean;
+  showsHorizontalScrollIndicator?: boolean;
+  showsVerticalScrollIndicator?: boolean;
 };

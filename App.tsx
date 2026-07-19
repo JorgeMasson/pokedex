@@ -1,6 +1,9 @@
-import { StyleSheet, View } from 'react-native';
+import './src/translations/i18n';
+import { NavigationContainer } from '@react-navigation/native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { Provider } from 'react-redux';
+import { MyTheme } from './src/models';
+import { RootStackNavigator } from './src/navigation';
 import { store } from './src/store';
 
 function App() {
@@ -14,13 +17,11 @@ function App() {
 }
 
 function AppContent() {
-  return <View style={styles.container} />;
+  return (
+    <NavigationContainer theme={MyTheme}>
+      <RootStackNavigator />
+    </NavigationContainer>
+  );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-});
 
 export default App;

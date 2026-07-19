@@ -1,5 +1,6 @@
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import { MyTheme, StackParamList } from '../models';
+import { MyTheme } from '../models';
+import { StackParamList } from '../utils';
 import HomeScreen from '../screens/home/HomeScreen';
 
 const Stack = createNativeStackNavigator<StackParamList>();
@@ -20,7 +21,10 @@ export const RootStackNavigator = () => (
       component={HomeScreen}
       options={{
         headerShown: false,
-        navigationBarTranslucent: true,
+        navigationBarColor: MyTheme.colors.background,
+        navigationBarTranslucent: false,
+        statusBarBackgroundColor: MyTheme.colors.primary,
+        statusBarStyle: 'light',
         statusBarTranslucent: true,
       }}
     />

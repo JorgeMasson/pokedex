@@ -1,5 +1,5 @@
 import { RouteProp, useNavigation, useRoute } from '@react-navigation/native';
-import { StackParamList } from '../models';
+import { StackParamList } from '../utils';
 import { NavigationProp } from '../utils';
 
 export const useCustomNavigation = <T extends keyof StackParamList>() => {
