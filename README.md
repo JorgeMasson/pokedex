@@ -106,10 +106,12 @@ Ejecutar las pruebas con Jest:
 npm test
 ```
 
-Actualmente existe una prueba de humo en `__tests__/App.test.tsx` que comprueba
-el montaje del componente principal. La cobertura automatizada todavía es
-básica; se recomienda agregar pruebas de hooks, repositorios, paginación,
-migraciones y escenarios sin conexión.
+La suite incluye una prueba de humo del componente principal, pruebas de las
+utilidades responsivas y de extracción de IDs, y pruebas del repositorio de
+Pokémon. Estas últimas validan lecturas, escrituras transaccionales, consultas
+por id o nombre y manejo de registros inexistentes o corruptos. La cobertura
+automatizada aún puede ampliarse con pruebas de hooks, paginación, migraciones y
+escenarios de integración sin conexión.
 
 ## Arquitectura
 
@@ -194,7 +196,7 @@ La aplicación consume los siguientes recursos públicos:
 | react-native-safe-area-context | Respeto de status bar, notch y navegación del sistema. |
 | react-native-screens | Integración nativa y optimización de pantallas de navegación. |
 | i18next / react-i18next | Centralización y futura internacionalización de textos. |
-| Jest / React Test Renderer | Pruebas unitarias y de renderizado. |
+| Jest / React Native Testing Library | Pruebas unitarias y de comportamiento de componentes desde la perspectiva del usuario. |
 | ESLint / Prettier | Calidad y consistencia del código. |
 
 ## Funcionamiento offline
