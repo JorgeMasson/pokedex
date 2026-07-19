@@ -6,6 +6,7 @@ import type { ReactNode } from 'react';
 import type { Pokemon } from '../models';
 import type { store as appStore } from '../store/app/store';
 import { MyTheme } from '../models/Theme';
+import type { SQLiteValue } from 'react-native-nitro-sqlite';
 
 export type RootState = ReturnType<typeof appStore.getState>;
 
@@ -157,4 +158,38 @@ export type AppListProps<T> = Omit<
   scrollEnabled?: boolean;
   showsHorizontalScrollIndicator?: boolean;
   showsVerticalScrollIndicator?: boolean;
+};
+
+export type DatabaseMetaRow = Record<string, SQLiteValue> & {
+  value: string;
+};
+
+export type PokemonListMetadataRow = Record<string, SQLiteValue> & {
+  count: number;
+  next: string | null;
+  previous: string | null;
+};
+
+export type PokemonListRow = Record<string, SQLiteValue> & {
+  id: number;
+  name: string;
+  url: string;
+  image: string;
+};
+
+export type PokemonDetailRow = Record<string, SQLiteValue> & {
+  payload_json: string;
+};
+
+export type OfflineQueryParams<T> = {
+  cacheKey: string;
+  remoteData: T;
+  fallbackData: T;
+  hasData: (data: T) => boolean;
+  loadLocal: () => Promise<T | null>;
+  persistRemote: (data: T) => Promise<void>;
+};
+
+export type ConnectionState = {
+  isConnected: boolean | null;
 };
