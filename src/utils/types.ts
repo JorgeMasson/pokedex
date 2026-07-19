@@ -3,6 +3,7 @@ import { GetPokemonListParams, PokemonListApiResponse } from '../models';
 import { ColorValue, StatusBarStyle, StyleProp, ViewStyle } from 'react-native';
 import type { FlatListProps, ListRenderItem } from 'react-native';
 import type { ReactNode } from 'react';
+import type { Pokemon } from '../models';
 import type { store as appStore } from '../store/app/store';
 import { MyTheme } from '../models/Theme';
 
@@ -14,7 +15,9 @@ export type MyThemeType = typeof MyTheme;
 
 export type StackParamList = {
   Main: undefined;
-  PokemonDetailsScreen: undefined;
+  PokemonDetailsScreen: {
+    pokemonIdentifier: PokemonIdentifier;
+  };
 };
 
 export type MainStackNavigationProp<T extends keyof StackParamList> =
@@ -67,11 +70,42 @@ export type UsePokemonStateParams = {
 
 export type PokemonCardProps = {
   pokemon: PokemonListItem;
+  onPress: () => void;
 };
 
 export type PokemonListStateProps = {
   type: 'loading' | 'error' | 'empty';
   onRetry?: () => void;
+};
+
+export type PokemonDetailsContentProps = {
+  pokemonIdentifier: PokemonIdentifier;
+  onBack: () => void;
+};
+
+export type PokemonDetailsViewProps = {
+  pokemon: Pokemon;
+  onBack: () => void;
+};
+
+export type PokemonMetricProps = {
+  label: string;
+  value: string;
+};
+
+export type PokemonSectionProps = {
+  title: string;
+  children: ReactNode;
+};
+
+export type PokemonStatRowProps = {
+  label: string;
+  value: number;
+};
+
+export type PokemonBackButtonProps = {
+  onPress: () => void;
+  top: number;
 };
 
 export type ListPaginationConfig = {

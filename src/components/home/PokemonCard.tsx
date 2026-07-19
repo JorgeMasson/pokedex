@@ -1,22 +1,27 @@
 import React, { memo } from 'react';
-import { Image, StyleSheet, Text, View } from 'react-native';
+import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { MyTheme } from '../../models';
 import type { PokemonCardProps } from '../../utils';
 
 const formatPokemonNumber = (id: number) => `#${id.toString().padStart(3, '0')}`;
 
-export const PokemonCard = memo<PokemonCardProps>(({ pokemon }) => {
+export const PokemonCard = memo<PokemonCardProps>(({ pokemon, onPress }) => {
   const { t } = useTranslation();
 
   return (
-    <View
+    <Pressable
       accessible
+      accessibilityRole="button"
       accessibilityLabel={t('pokemon.accessibility_label', {
         name: pokemon.name,
         id: pokemon.id,
       })}
-      style={styles.container}
+      onPress={onPress}
+      style={({ pressed }) => [
+        styles.container,
+        pressed && styles.containerPressed,
+      ]}
     >
       <Text style={styles.number}>{formatPokemonNumber(pokemon.id)}</Text>
 
@@ -33,7 +38,7 @@ export const PokemonCard = memo<PokemonCardProps>(({ pokemon }) => {
       <Text numberOfLines={1} style={styles.name}>
         {pokemon.name}
       </Text>
-    </View>
+    </Pressable>
   );
 });
 
@@ -49,6 +54,10 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.09,
     shadowRadius: 12,
     elevation: 4,
+  },
+  containerPressed: {
+    opacity: 0.78,
+    transform: [{ scale: 0.98 }],
   },
   number: {
     alignSelf: 'flex-end',

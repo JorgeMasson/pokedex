@@ -13,6 +13,9 @@ export const MyTheme = {
     subtleText: '#89909A',
     errorSurface: '#FDE7E3',
     shadow: '#18202A',
+    primarySoft: '#FDE7E3',
+    divider: '#E4E8EC',
+    statTrack: '#E9EDF1',
   },
   ConsoleColors: {
     reset: '\x1b[0m',
