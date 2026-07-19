@@ -1,12 +1,13 @@
 import React, { memo, useCallback, useMemo } from 'react';
 import { ListRenderItem, StyleSheet } from 'react-native';
 import { AppList } from '../shared';
-import { usePokemonState } from '../../hooks';
+import { useCustomNavigation, usePokemonState } from '../../hooks';
 import { POKEMON_ITEM_LAYOUT, type PokemonListItem } from '../../utils';
 import { PokemonCard } from './PokemonCard';
 import { PokemonListState } from './PokemonListState';
 
 export const PokemonList = memo(() => {
+  const { navigateHandler } = useCustomNavigation();
   const {
     pokemonList,
     loadingGetPokemonList,
@@ -32,8 +33,17 @@ export const PokemonList = memo(() => {
   );
 
   const renderPokemon: ListRenderItem<PokemonListItem> = useCallback(
-    ({ item }) => <PokemonCard pokemon={item} />,
-    [],
+    ({ item }) => (
+      <PokemonCard
+        pokemon={item}
+        onPress={() =>
+          navigateHandler('PokemonDetailsScreen', {
+            pokemonIdentifier: item.id,
+          })
+        }
+      />
+    ),
+    [navigateHandler],
   );
 
   const keyExtractor = useCallback(
