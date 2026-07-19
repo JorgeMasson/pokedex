@@ -34,6 +34,28 @@ const pokemonService = apiSlice.injectEndpoints({
           };
         }),
       }),
+      serializeQueryArgs: ({ endpointName, queryArgs }) =>
+        `${endpointName}-${queryArgs?.limit ?? DEFAULT_PAGE_SIZE}`,
+      merge: (currentCache, newPage, { arg }) => {
+        if ((arg?.offset ?? 0) === 0) {
+          return newPage;
+        }
+
+        const cachedIds = new Set(
+          currentCache.results.map(pokemon => pokemon.id),
+        );
+        const newPokemon = newPage.results.filter(
+          pokemon => !cachedIds.has(pokemon.id),
+        );
+
+        currentCache.results.push(...newPokemon);
+        currentCache.count = newPage.count;
+        currentCache.next = newPage.next;
+        currentCache.previous = newPage.previous;
+      },
+      forceRefetch: ({ currentArg, previousArg }) =>
+        currentArg?.offset !== previousArg?.offset ||
+        currentArg?.limit !== previousArg?.limit,
       providesTags: result =>
         result
           ? [

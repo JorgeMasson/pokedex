@@ -1,9 +1,4 @@
-import { PokemonStat, PokemonType } from '../utils';
-
-export type NamedApiResource = {
-  name: string;
-  url: string;
-};
+import { NamedApiResource, PokemonStat, PokemonType } from '../utils';
 
 export interface PokemonListApiResponse {
   count: number;
